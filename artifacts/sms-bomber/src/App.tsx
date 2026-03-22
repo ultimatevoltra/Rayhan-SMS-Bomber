@@ -120,7 +120,6 @@ export default function App() {
     <div
       style={{
         margin: 0,
-        background: "#02070c",
         color: "#00ffbf",
         fontFamily: '"Courier New", monospace',
         minHeight: "100vh",

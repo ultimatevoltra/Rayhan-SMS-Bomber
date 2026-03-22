@@ -277,6 +277,8 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    background: #02070c !important;
+    margin: 0;
   }
 }
 
