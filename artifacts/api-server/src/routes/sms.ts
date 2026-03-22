@@ -402,8 +402,8 @@ router.post("/sms/bomb", async (req, res) => {
     return;
   }
 
-  const count = Math.min(Math.max(Number(amount) || 1, 1), APIS.length);
-  const selectedApis = APIS.slice(0, count);
+  const count = Math.max(Number(amount) || 1, 1);
+  const selectedApis = Array.from({ length: count }, (_, i) => APIS[i % APIS.length]);
 
   const results = await Promise.all(
     selectedApis.map(async (api) => {

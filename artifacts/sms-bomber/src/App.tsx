@@ -165,7 +165,7 @@ export default function App() {
         />
 
         <label style={{ color: "#7fffe0", fontSize: 14, display: "block", marginBottom: 4 }}>
-          Number of APIs to run (e.g. 10 = 10 APIs)
+          Amount
         </label>
         <input
           type="number"
