@@ -165,15 +165,14 @@ export default function App() {
         />
 
         <label style={{ color: "#7fffe0", fontSize: 14, display: "block", marginBottom: 4 }}>
-          Amount (max 5)
+          Number of APIs to run (e.g. 10 = 10 APIs)
         </label>
         <input
           type="number"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          placeholder="1"
+          placeholder="10"
           min={1}
-          max={5}
           style={inputStyle}
         />
 

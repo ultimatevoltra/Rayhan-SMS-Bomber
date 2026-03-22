@@ -402,19 +402,15 @@ router.post("/sms/bomb", async (req, res) => {
     return;
   }
 
-  const count = Math.min(Math.max(Number(amount) || 1, 1), 5);
+  const count = Math.min(Math.max(Number(amount) || 1, 1), APIS.length);
+  const selectedApis = APIS.slice(0, count);
 
-  const results: { name: string; success: boolean }[] = [];
-
-  for (let cycle = 0; cycle < count; cycle++) {
-    const cycleResults = await Promise.all(
-      APIS.map(async (api) => {
-        const success = await api.fn(phone);
-        return { name: api.name, success };
-      })
-    );
-    results.push(...cycleResults);
-  }
+  const results = await Promise.all(
+    selectedApis.map(async (api) => {
+      const success = await api.fn(phone);
+      return { name: api.name, success };
+    })
+  );
 
   const successful = results.filter((r) => r.success).length;
   const failed = results.filter((r) => !r.success).length;
